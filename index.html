@@ -4,84 +4,141 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Sahil Digital — Website & Social Media Services</title>
-<meta name="description" content="Aapke business ke liye website aur social media — tez, sasta aur professional.">
+<meta name="description" content="Aapke business ke liye clean, mobile-friendly website 3–5 din mein. ₹3,000 se shuru.">
 <style>
   :root{
-    --bg:#0f1115; --card:#171a21; --line:#262a33; --text:#eef0f4; --muted:#9aa1ad;
+    --bg:#0f1115; --nav:#0B0D12; --card:#171a21; --line:#262a33; --text:#eef0f4; --muted:#9aa1ad;
     --accent:#ff7a1a; --accent2:#ffb347; --green:#25d366;
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
+  html{scroll-behavior:smooth;scroll-padding-top:72px}
   body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
   a{color:inherit;text-decoration:none}
   .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
 
-  header{position:sticky;top:0;z-index:10;background:rgba(15,17,21,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  /* 1. Navbar */
+  header{position:sticky;top:0;z-index:50;background:var(--nav);border-bottom:1px solid var(--line)}
   header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
   .logo{font-weight:800;font-size:20px}
   .logo span{color:var(--accent)}
   nav a{margin-left:22px;color:var(--muted);font-size:15px}
   nav a:hover{color:var(--text)}
 
-  .btn{display:inline-block;padding:13px 24px;border-radius:10px;font-weight:700;transition:transform .15s}
+  .btn{display:inline-block;padding:13px 24px;border-radius:10px;font-weight:700;text-align:center;transition:transform .15s}
   .btn:hover{transform:translateY(-2px)}
   .btn-main{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#111}
   .btn-wa{background:var(--green);color:#062b14}
   .btn-ghost{border:1px solid var(--line);color:var(--text)}
 
-  .hero{padding:90px 0 70px;text-align:center}
-  .tag{display:inline-block;padding:6px 14px;border:1px solid var(--line);border-radius:99px;color:var(--accent2);font-size:14px;margin-bottom:22px}
-  .hero h1{font-size:clamp(32px,6vw,56px);line-height:1.15;font-weight:800;margin-bottom:18px}
+  /* 2. Hero */
+  .hero{padding:56px 0 48px;text-align:center}
+  .tag{display:inline-block;padding:6px 14px;border:1px solid var(--line);border-radius:99px;color:var(--accent2);font-size:14px;margin-bottom:18px}
+  .hero h1{font-size:clamp(32px,6vw,54px);line-height:1.15;font-weight:800;margin-bottom:16px}
   .hero h1 em{font-style:normal;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
-  .hero p{color:var(--muted);font-size:18px;max-width:620px;margin:0 auto 32px}
-  .hero .ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-  .stats{display:flex;gap:40px;justify-content:center;margin-top:50px;flex-wrap:wrap}
-  .stats b{display:block;font-size:28px;color:var(--accent2)}
+  .hero p{color:var(--muted);font-size:17px;max-width:640px;margin:0 auto 26px}
+  .ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  .stats{display:flex;gap:40px;justify-content:center;margin-top:36px;flex-wrap:wrap}
+  .stats b{display:block;font-size:26px;color:var(--accent2)}
   .stats span{color:var(--muted);font-size:14px}
 
-  section{padding:70px 0}
+  section{padding:64px 0}
   h2{font-size:clamp(26px,4vw,36px);text-align:center;margin-bottom:10px}
   .sub{color:var(--muted);text-align:center;margin-bottom:40px}
 
-  .grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr))}
   .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px}
   .card h3{font-size:19px;margin-bottom:8px}
   .card p{color:var(--muted);font-size:15px}
   .icon{font-size:30px;margin-bottom:12px}
 
-  .work{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr))}
+  /* 3 & 6. Balanced 4-item grids: 1 col → 2x2 → 4 equal */
+  .grid4{display:grid;gap:20px;grid-template-columns:1fr;align-items:stretch}
+  @media (min-width:600px){ .grid4{grid-template-columns:repeat(2,1fr)} }
+  @media (min-width:1000px){ .grid4{grid-template-columns:repeat(4,1fr)} }
+
+  /* 4. Portfolio with device frames */
+  .work{display:grid;gap:24px;grid-template-columns:1fr}
+  @media (min-width:720px){ .work{grid-template-columns:repeat(2,1fr)} }
+  @media (min-width:1000px){ .work{grid-template-columns:repeat(3,1fr)} }
   .project{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
-  .project .shot{height:190px;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:800;text-align:center;padding:20px}
-  .shot.radha{background:linear-gradient(135deg,#fde2ec,#f7b6cf);color:#7a1f4b}
-  .shot.noorani{background:linear-gradient(135deg,#0f3d3a,#1f6f5c);color:#e9fff7}
+  .preview{padding:18px 18px 0;background:#12151b}
+  .browser{border:1px solid var(--line);border-bottom:none;border-radius:10px 10px 0 0;overflow:hidden;background:#0c0e13}
+  .bar{display:flex;align-items:center;gap:6px;padding:8px 10px;background:#1d2129;border-bottom:1px solid var(--line)}
+  .bar i{width:8px;height:8px;border-radius:50%;background:#3a3f4a;display:block}
+  .bar i:nth-child(1){background:#ff5f57}.bar i:nth-child(2){background:#febc2e}.bar i:nth-child(3){background:#28c840}
+  .bar .url{flex:1;margin-left:8px;background:#0f1115;border-radius:6px;font-size:11px;color:var(--muted);padding:3px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .screen{height:170px;padding:14px;display:flex;flex-direction:column;gap:8px;position:relative;overflow:hidden}
+  .screen .t{font-weight:800;font-size:18px;line-height:1.2}
+  .screen .s{font-size:11px;opacity:.75}
+  .screen .ln{height:6px;border-radius:3px;opacity:.35}
+  .screen .row{display:flex;gap:8px;margin-top:auto}
+  .screen .blk{flex:1;height:52px;border-radius:8px}
+  /* Radha Dham */
+  .sc-radha{background:linear-gradient(160deg,#fff1f6,#fbd3e2);color:#7a1f4b}
+  .sc-radha .ln{background:#7a1f4b}
+  .sc-radha .blk{background:#fff;box-shadow:0 2px 8px rgba(122,31,75,.15)}
+  /* Noorani */
+  .sc-noor{background:linear-gradient(160deg,#0d1f1d,#163b35);color:#f3e7c9}
+  .sc-noor .ln{background:#f3e7c9}
+  .sc-noor .blk{background:rgba(243,231,201,.12);border:1px solid rgba(243,231,201,.25)}
+  .sc-noor .price{font-size:11px;color:#e8c77a}
+  /* Interior / wall panel */
+  .sc-int{background:#efe9e1;color:#3b2f25}
+  .sc-int .ln{background:#3b2f25}
+  .panels{display:flex;gap:4px;height:62px;margin-top:auto}
+  .panels span{flex:1;border-radius:4px}
+  .panels span:nth-child(1){background:repeating-linear-gradient(90deg,#8b6a4f 0 6px,#7a5b42 6px 8px)}
+  .panels span:nth-child(2){background:repeating-linear-gradient(90deg,#2f3a36 0 5px,#26302c 5px 7px)}
+  .panels span:nth-child(3){background:linear-gradient(135deg,#d9cbb8,#c4b29a)}
+  .panels span:nth-child(4){background:repeating-linear-gradient(0deg,#b89b7a 0 10px,#a8896a 10px 12px)}
+  .demo-badge{position:absolute;top:10px;right:10px;font-size:10px;font-weight:700;background:#3b2f25;color:#efe9e1;padding:2px 8px;border-radius:99px}
+
   .project .body{padding:22px;flex:1;display:flex;flex-direction:column}
   .project h3{margin-bottom:6px}
   .project p{color:var(--muted);font-size:15px;margin-bottom:14px;flex:1}
   .chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
   .chips span{font-size:12px;padding:4px 10px;border-radius:99px;background:#222631;color:var(--muted)}
-  .project a.btn{align-self:flex-start;padding:10px 18px;font-size:14px}
+  .project .btn{align-self:flex-start;padding:10px 18px;font-size:14px}
 
-  .price{position:relative}
-  .price.best{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
-  .price .badge{position:absolute;top:-12px;right:20px;background:var(--accent);color:#111;font-size:12px;font-weight:700;padding:4px 10px;border-radius:99px}
-  .price .amt{font-size:34px;font-weight:800;margin:8px 0}
-  .price .amt small{font-size:15px;color:var(--muted);font-weight:400}
-  .price ul{list-style:none;margin:16px 0 22px}
-  .price li{padding:6px 0;color:var(--muted);font-size:15px;border-bottom:1px dashed var(--line)}
-  .price li::before{content:"✓ ";color:var(--green);font-weight:700}
+  /* 5. Pricing */
+  .plans{display:grid;gap:20px;grid-template-columns:1fr;align-items:stretch;padding-top:12px}
+  @media (min-width:900px){ .plans{grid-template-columns:repeat(3,1fr)} }
+  .plan{position:relative;display:flex;flex-direction:column;height:100%}
+  .plan.best{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+  .plan .badge{position:absolute;top:-12px;right:20px;background:var(--accent);color:#111;font-size:12px;font-weight:700;padding:4px 10px;border-radius:99px}
+  .plan .amt{font-size:34px;font-weight:800;margin:6px 0 4px}
+  .plan ul{list-style:none;margin:14px 0 22px;flex:1}
+  .plan li{padding:7px 0;color:var(--muted);font-size:15px;border-bottom:1px dashed var(--line)}
+  .plan li::before{content:"✓ ";color:var(--green);font-weight:700}
+  .plan .btn{width:100%;margin-top:auto}
 
-  .steps{counter-reset:s}
-  .steps .card{position:relative;padding-top:34px}
-  .steps .card::before{counter-increment:s;content:counter(s);position:absolute;top:-16px;left:24px;width:34px;height:34px;border-radius:50%;background:var(--accent);color:#111;font-weight:800;display:flex;align-items:center;justify-content:center}
+  .addon{margin-top:24px;display:flex;align-items:center;gap:20px;flex-wrap:wrap;justify-content:space-between;padding:20px 24px}
+  .addon .lbl{font-size:12px;font-weight:700;color:var(--accent2);letter-spacing:.04em;text-transform:uppercase}
+  .addon h3{margin:2px 0 4px}
+  .addon .amt{font-size:22px;font-weight:800;white-space:nowrap}
+  .addon .amt small{font-size:14px;color:var(--muted);font-weight:400}
+  .addon .info{flex:1;min-width:240px}
+  .addon .right{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+  .addon .btn{padding:10px 18px;font-size:14px}
 
-  .contact{text-align:center;background:linear-gradient(135deg,#1a1d25,#141720);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-  .contact .ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  /* 6. Steps */
+  .steps .card{position:relative;padding-top:34px;margin-top:16px}
+  .steps .num{position:absolute;top:-16px;left:24px;width:34px;height:34px;border-radius:50%;background:var(--accent);color:#111;font-weight:800;display:flex;align-items:center;justify-content:center}
 
-  footer{padding:30px 0;text-align:center;color:var(--muted);font-size:14px}
+  /* 7. Final CTA */
+  .final{padding:64px 0}
+  .final .box{background:linear-gradient(135deg,#1a1d25,#141720);border:1px solid var(--line);border-radius:20px;padding:48px 24px;text-align:center}
+  .final .sub{margin-bottom:26px}
 
-  .wa-float{position:fixed;right:20px;bottom:20px;width:58px;height:58px;border-radius:50%;background:var(--green);display:flex;align-items:center;justify-content:center;font-size:28px;box-shadow:0 8px 24px rgba(0,0,0,.4);z-index:20}
+  footer{padding:30px 0;text-align:center;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
 
-  @media (max-width:640px){ nav{display:none} .hero{padding:60px 0 50px} }
+  .wa-float{position:fixed;right:20px;bottom:20px;width:58px;height:58px;border-radius:50%;background:var(--green);display:flex;align-items:center;justify-content:center;font-size:28px;box-shadow:0 8px 24px rgba(0,0,0,.4);z-index:40}
+
+  @media (max-width:640px){
+    nav{display:none}
+    .hero{padding:40px 0 36px}
+    .stats{gap:24px}
+    section,.final{padding:48px 0}
+  }
 </style>
 </head>
 <body>
@@ -94,7 +151,7 @@
     <nav>
       <a href="#services">Services</a>
       <a href="#work">Mera Kaam</a>
-      <a href="#pricing">Price</a>
+      <a href="#pricing">Pricing</a>
       <a href="#contact">Contact</a>
     </nav>
   </div>
@@ -104,7 +161,7 @@
   <div class="wrap">
     <div class="tag">🚀 Local business ke liye website + social media</div>
     <h1>Aapka business,<br><em>ab online bhi.</em></h1>
-    <p>Dukaan, salon, coaching, clinic, restaurant: aapke business ki professional website 3–5 din mein, aur Instagram/Facebook ka poora kaam ek hi jagah.</p>
+    <p>Dukaan, interior/decor studio, salon, clinic ya business: aapki clean, mobile-friendly website 3–5 din mein—taaki customers aapko aasaani se dhoondh sakein aur seedha WhatsApp/call karein.</p>
     <div class="ctas">
       <a class="btn btn-wa wa-link" href="#">💬 WhatsApp par baat karein</a>
       <a class="btn btn-ghost" href="#work">Mera kaam dekhein</a>
@@ -112,7 +169,7 @@
     <div class="stats">
       <div><b>3–5 din</b><span>Website ready</span></div>
       <div><b>📱 100%</b><span>Mobile friendly</span></div>
-      <div><b>₹5,999</b><span>se shuru</span></div>
+      <div><b>₹3,000</b><span>se shuru</span></div>
     </div>
   </div>
 </section>
@@ -121,7 +178,7 @@
   <div class="wrap">
     <h2>Main kya karta hoon</h2>
     <p class="sub">Aapko technical cheezon ki tension lene ki zaroorat nahi, sab main sambhaal lunga.</p>
-    <div class="grid">
+    <div class="grid4">
       <div class="card"><div class="icon">🌐</div><h3>Business Website</h3><p>Aapke business ki sundar, tez website: photos, services, rates, location map aur WhatsApp button ke saath.</p></div>
       <div class="card"><div class="icon">📸</div><h3>Social Media Management</h3><p>Har mahine Instagram/Facebook posts, captions, reel ideas aur festival posts, taaki customers aapko yaad rakhein.</p></div>
       <div class="card"><div class="icon">📍</div><h3>Google Business Profile</h3><p>Google Maps par aapki dukaan dikhe, reviews aayein aur log seedha call karein.</p></div>
@@ -133,10 +190,22 @@
 <section id="work">
   <div class="wrap">
     <h2>Mera kaam</h2>
-    <p class="sub">Ye websites maine banayi hain aur live chal rahi hain.</p>
+    <p class="sub">Live websites jo maine banayi hain, aur ek interior demo.</p>
     <div class="work">
+
       <div class="project">
-        <div class="shot radha">🌸 Radha Dham</div>
+        <div class="preview">
+          <div class="browser">
+            <div class="bar"><i></i><i></i><i></i><span class="url">shriradharani.in</span></div>
+            <div class="screen sc-radha">
+              <div class="t">🌸 Radha Dham</div>
+              <div class="s">Shri Radha Rani ka Digital Mandir</div>
+              <div class="ln" style="width:80%"></div>
+              <div class="ln" style="width:60%"></div>
+              <div class="row"><div class="blk"></div><div class="blk"></div><div class="blk"></div></div>
+            </div>
+          </div>
+        </div>
         <div class="body">
           <h3>Radha Dham: Digital Mandir</h3>
           <p>Bhakti portal jismein bhajans, japa counter, festival calendar aur gallery hai. Mobile par app ki tarah install bhi ho jaata hai (PWA).</p>
@@ -144,8 +213,22 @@
           <a class="btn btn-main" href="https://shriradharani.in" target="_blank" rel="noopener">Live dekhein →</a>
         </div>
       </div>
+
       <div class="project">
-        <div class="shot noorani">✨ NOORANI</div>
+        <div class="preview">
+          <div class="browser">
+            <div class="bar"><i></i><i></i><i></i><span class="url">noorani.in</span></div>
+            <div class="screen sc-noor">
+              <div class="t">✨ NOORANI</div>
+              <div class="s">Own Your Glow</div>
+              <div class="ln" style="width:70%"></div>
+              <div class="row">
+                <div class="blk"></div><div class="blk"></div><div class="blk"></div>
+              </div>
+              <div class="price">Bestseller · ₹2,499 <s style="opacity:.6">₹3,499</s></div>
+            </div>
+          </div>
+        </div>
         <div class="body">
           <h3>Noorani: Own Your Glow</h3>
           <p>Perfume aur beauty brand ka online store, jismein products, offers aur price ke saath "Add to cart" hai. Ek premium brand jaisa look.</p>
@@ -153,6 +236,28 @@
           <a class="btn btn-main" href="https://noorani.in" target="_blank" rel="noopener">Live dekhein →</a>
         </div>
       </div>
+
+      <div class="project">
+        <div class="preview">
+          <div class="browser">
+            <div class="bar"><i></i><i></i><i></i><span class="url">interior-demo · sample</span></div>
+            <div class="screen sc-int">
+              <span class="demo-badge">DEMO</span>
+              <div class="t">Interior &amp; Wall Panels</div>
+              <div class="s">Fluted panels · PVC/WPC · Wallpaper · Decor</div>
+              <div class="ln" style="width:65%"></div>
+              <div class="panels"><span></span><span></span><span></span><span></span></div>
+            </div>
+          </div>
+        </div>
+        <div class="body">
+          <h3>Interior &amp; Wall Panel Showcase</h3>
+          <p>Interior/decor studio ke liye demo layout: wall panel designs, room previews, material gallery aur "Site visit book karein" WhatsApp button.</p>
+          <div class="chips"><span>Demo concept</span><span>Gallery</span><span>Lead form</span><span>Mobile-first</span></div>
+          <a class="btn btn-main wa-link" data-msg="Mujhe Interior / Wall Panel website ka sample dekhna hai" href="#">Sample maangein →</a>
+        </div>
+      </div>
+
     </div>
   </div>
 </section>
@@ -160,44 +265,56 @@
 <section id="pricing">
   <div class="wrap">
     <h2>Saaf aur seedha price</h2>
-    <p class="sub">Koi chhupa hua charge nahi. 50% advance, baaki kaam pura hone par.</p>
-    <div class="grid">
-      <div class="card price">
-        <h3>Starter Website</h3>
-        <div class="amt">₹5,999</div>
+    <p class="sub">Koi chhupa hua charge nahi. 50% advance, baaki kaam poora hone par.</p>
+    <div class="plans">
+      <div class="card plan">
+        <h3>One-Page Website</h3>
+        <div class="amt">₹3,000</div>
         <ul>
-          <li>1 page website</li>
-          <li>Mobile friendly</li>
+          <li>1 page modern website</li>
+          <li>Mobile friendly design</li>
           <li>WhatsApp + Call button</li>
           <li>Google Map location</li>
           <li>3 din mein ready</li>
         </ul>
-        <a class="btn btn-ghost wa-link" data-msg="Mujhe Starter Website (₹5,999) chahiye" href="#">Book karein</a>
+        <a class="btn btn-ghost wa-link" data-msg="Mujhe One-Page Website (₹3,000) chahiye" href="#">Book karein</a>
       </div>
-      <div class="card price best">
+      <div class="card plan best">
         <span class="badge">Sabse popular</span>
-        <h3>Business Website</h3>
-        <div class="amt">₹9,999</div>
+        <h3>Full Multi-Section Website</h3>
+        <div class="amt">₹5,000</div>
         <ul>
-          <li>4–5 pages (Home, About, Services, Gallery, Contact)</li>
-          <li>Apna domain (.com / .in) 1 saal free</li>
-          <li>Google Business Profile setup</li>
-          <li>Enquiry form</li>
-          <li>1 mahina free changes</li>
+          <li>Complete multi-section site (Home, About, Services/Work, Gallery, Contact)</li>
+          <li>Mobile-first fast layout</li>
+          <li>WhatsApp + Call + Enquiry setup</li>
+          <li>Google Business Profile guidance</li>
+          <li>15 din free minor edits</li>
         </ul>
-        <a class="btn btn-main wa-link" data-msg="Mujhe Business Website (₹9,999) chahiye" href="#">Book karein</a>
+        <a class="btn btn-main wa-link" data-msg="Mujhe Full Multi-Section Website (₹5,000) chahiye" href="#">Book karein</a>
       </div>
-      <div class="card price">
-        <h3>Social Media</h3>
-        <div class="amt">₹7,499 <small>/ mahina</small></div>
+      <div class="card plan">
+        <h3>All-In Complete Setup</h3>
+        <div class="amt">₹12,000</div>
         <ul>
-          <li>12 posts har mahine</li>
-          <li>Captions + hashtags</li>
-          <li>Festival / offer posts</li>
-          <li>4 reel ideas + scripts</li>
-          <li>Instagram + Facebook</li>
+          <li>Full multi-section website</li>
+          <li>Custom domain + hosting setup</li>
+          <li>1 saal tak maintenance &amp; support</li>
+          <li>Priority updates &amp; speed/uptime check</li>
+          <li>WhatsApp + lead flow setup</li>
         </ul>
-        <a class="btn btn-ghost wa-link" data-msg="Mujhe Social Media package chahiye" href="#">Book karein</a>
+        <a class="btn btn-ghost wa-link" data-msg="Mujhe All-In Complete Setup (₹12,000) chahiye" href="#">Book karein</a>
+      </div>
+    </div>
+
+    <div class="card addon">
+      <div class="info">
+        <div class="lbl">Add-on</div>
+        <h3>📸 Social Media Management</h3>
+        <p>12 posts har mahine, captions/hashtags, festival creatives aur reel ideas (Instagram + Facebook).</p>
+      </div>
+      <div class="right">
+        <div class="amt">₹7,499 <small>/ mahina</small></div>
+        <a class="btn btn-ghost wa-link" data-msg="Mujhe Social Media Management (₹7,499/mahina) chahiye" href="#">Book karein</a>
       </div>
     </div>
   </div>
@@ -207,21 +324,23 @@
   <div class="wrap">
     <h2>Kaam kaise hota hai</h2>
     <p class="sub">Sirf 4 aasaan steps</p>
-    <div class="grid steps">
-      <div class="card"><h3>Baat karein</h3><p>WhatsApp par apne business ke baare mein batayein.</p></div>
-      <div class="card"><h3>Design dekhein</h3><p>1–2 din mein pehla design aapke phone par.</p></div>
-      <div class="card"><h3>Changes</h3><p>Jo badalna ho bolein, hum badal denge.</p></div>
-      <div class="card"><h3>Live!</h3><p>Website live, aur aapke customers aapko online dhoondh paayenge.</p></div>
+    <div class="grid4 steps">
+      <div class="card"><span class="num">1</span><h3>Baat karein</h3><p>WhatsApp par apne business ke baare mein batayein.</p></div>
+      <div class="card"><span class="num">2</span><h3>Design dekhein</h3><p>1–2 din mein pehla design aapke phone par.</p></div>
+      <div class="card"><span class="num">3</span><h3>Changes</h3><p>Jo badalna ho bolein, hum badal denge.</p></div>
+      <div class="card"><span class="num">4</span><h3>Live!</h3><p>Website live, aur customers aapko aasaani se dhoondh sakenge.</p></div>
     </div>
   </div>
 </section>
 
-<section id="contact" class="contact">
+<section id="contact" class="final">
   <div class="wrap">
-    <h2>Aaj hi shuru karein</h2>
-    <p class="sub">Pehli baat-cheet aur sample design bilkul free hai.</p>
-    <div class="ctas">
-      <a class="btn btn-wa wa-link" href="#">💬 WhatsApp: Abhi message karein</a>
+    <div class="box">
+      <h2>Aaj hi shuru karein</h2>
+      <p class="sub">Pehli baat-cheet aur sample layout bilkul free hai.</p>
+      <div class="ctas">
+        <a class="btn btn-wa wa-link" href="#">💬 WhatsApp: Abhi message karein</a>
+      </div>
     </div>
   </div>
 </section>
